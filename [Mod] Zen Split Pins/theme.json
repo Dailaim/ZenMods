@@ -1,0 +1,20 @@
+{
+    "id": "6bb48bd7-ec4f-4dbd-8b3b-70e31a532a12",
+    "name": "Zen Split Pins",
+    "description": "Edge-like pinned sites on the opposite side of vertical tabs with split screen support. Companion CSS for the ZenSplitPins extension.",
+    "homepage": "https://github.com/KiKaraage/ZenMods/",
+    "style": "https://raw.githubusercontent.com/zen-browser/theme-store/main/themes/6bb48bd7-ec4f-4dbd-8b3b-70e31a532a12/chrome.css",
+    "readme": "https://raw.githubusercontent.com/zen-browser/theme-store/main/themes/6bb48bd7-ec4f-4dbd-8b3b-70e31a532a12/readme.md",
+    "image": "https://raw.githubusercontent.com/zen-browser/theme-store/main/themes/6bb48bd7-ec4f-4dbd-8b3b-70e31a532a12/image.png",
+    "author": "KiKaraage",
+    "version": "1.0.0",
+    "tags": [
+        "pins",
+        "sidebar",
+        "split-screen",
+        "edge-like",
+        "vertical-tabs"
+    ],
+    "createdAt": "2025-05-14",
+    "updatedAt": "2025-05-14"
+}

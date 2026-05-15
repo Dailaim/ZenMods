@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zen Split Pins</title>
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+  <div id="zsp-container">
+    <div id="zsp-header">
+      <span id="zsp-title">Pins</span>
+      <button id="zsp-add-current" title="Pin current page">+</button>
+    </div>
+    <div id="zsp-pins-list"></div>
+    <div id="zsp-footer">
+      <button id="zsp-split-btn" title="Split view with selected pin">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <line x1="12" y1="3" x2="12" y2="21"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Context Menu -->
+  <div id="zsp-context-menu" class="hidden">
+    <div class="zsp-context-item" data-action="open">Open</div>
+    <div class="zsp-context-item" data-action="open-new-tab">Open in new tab</div>
+    <div class="zsp-context-separator"></div>
+    <div class="zsp-context-item" data-action="unpin">Unpin</div>
+  </div>
+
+  <script src="sidebar.js"></script>
+</body>
+</html>

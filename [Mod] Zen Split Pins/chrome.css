@@ -1,0 +1,389 @@
+/* ============================================
+   ZEN SPLIT PINS - MOD CSS
+   Estilos para integrar con la extensión
+   ============================================ */
+
+@namespace url(http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul);
+
+/* ============================================
+   VARIABLES ROOT
+   ============================================ */
+:root {
+    --zsp-sidebar-width: 48px;
+    --zsp-sidebar-gap: 4px;
+    --zsp-sidebar-padding: 6px;
+    --zsp-sidebar-bg: var(--zen-colors-tertiary);
+    --zsp-sidebar-border: var(--zen-colors-border);
+    --zsp-sidebar-compact-width: 0px;
+    --zsp-sidebar-hover-width: 48px;
+    --zsp-transition: width 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* ============================================
+   OCULTAR PINS NATIVOS DE ZEN
+   ============================================ */
+
+/* Ocultar los tabs pinneados del sidebar nativo de Zen */
+#tabbrowser-tabs .tabbrowser-tab[pinned="true"],
+#tabbrowser-tabs .tabbrowser-tab[pinned="true"] + .tabbrowser-tab[pinned="true"],
+#vertical-pinned-tabs-container .tabbrowser-tab,
+#zen-essentials-container {
+    display: none !important;
+}
+
+/* Ocultar también en la vista de tabs vertical */
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[pinned="true"] {
+    display: none !important;
+}
+
+/* ============================================
+   SIDEBAR DE LA EXTENSIÓN - POSICIONAMIENTO
+   ============================================ */
+
+/* El sidebar de la extensión se inyecta como #zsp-sidebar-panel */
+/* Por defecto aparece al lado derecho (opuesto a tabs izquierdas) */
+
+#zsp-sidebar-panel {
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    width: var(--zsp-sidebar-width);
+    height: 100vh;
+    background: var(--zsp-sidebar-bg);
+    border-left: 1px solid var(--zsp-sidebar-border);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    padding: var(--zsp-sidebar-padding);
+    gap: var(--zsp-sidebar-gap);
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    transition: var(--zsp-transition);
+}
+
+/* Cuando las tabs están a la derecha, mover panel a la izquierda */
+:root:has(#navigator-toolbox[zen-right-side="true"]) #zsp-sidebar-panel,
+#browser:has(#navigator-toolbox[zen-right-side="true"]) #zsp-sidebar-panel,
+#main-window:has(#navigator-toolbox[zen-right-side="true"]) #zsp-sidebar-panel {
+    right: auto !important;
+    left: 0 !important;
+    border-left: none !important;
+    border-right: 1px solid var(--zsp-sidebar-border) !important;
+}
+
+/* ============================================
+   MODO COMPACTO - HOVER
+   ============================================ */
+
+/* Cuando Zen está en modo compacto */
+@media (-moz-bool-pref: "zen.view.compact") {
+    #zsp-sidebar-panel {
+        width: var(--zsp-sidebar-compact-width) !important;
+        opacity: 0;
+        transform: translateX(10px);
+        pointer-events: none;
+        overflow: hidden;
+    }
+    
+    /* Mostrar al acercar el mouse al borde derecho */
+    #zsp-sidebar-panel:hover,
+    /* O al hacer hover en un área sensible del borde */
+    #browser:hover ~ #zsp-sidebar-panel,
+    #main-window:has(#browser:hover) #zsp-sidebar-panel {
+        width: var(--zsp-sidebar-hover-width) !important;
+        opacity: 1;
+        transform: translateX(0);
+        pointer-events: auto;
+    }
+    
+    /* Para tabs a la derecha, hover desde la izquierda */
+    :root:has(#navigator-toolbox[zen-right-side="true"]) #zsp-sidebar-panel:hover,
+    :root:has(#navigator-toolbox[zen-right-side="true"]) #main-window:has(#browser:hover) #zsp-sidebar-panel {
+        transform: translateX(0);
+    }
+    
+    /* Crear un área de activación invisible en el borde */
+    #zsp-sidebar-panel::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 4px;
+        height: 100vh;
+        z-index: 999;
+        background: transparent;
+    }
+    
+    :root:has(#navigator-toolbox[zen-right-side="true"]) #zsp-sidebar-panel::before {
+        right: auto;
+        left: 0;
+    }
+}
+
+/* También ocultar en modo compacto nativo de Zen */
+@media (-moz-bool-pref: "zen.view.compact.hide-tabbar") {
+    #zsp-sidebar-panel {
+        width: var(--zsp-sidebar-compact-width) !important;
+        opacity: 0;
+        transform: translateX(10px);
+        pointer-events: none;
+    }
+    
+    #zsp-sidebar-panel:hover {
+        width: var(--zsp-sidebar-hover-width) !important;
+        opacity: 1;
+        transform: translateX(0);
+        pointer-events: auto;
+    }
+}
+
+/* ============================================
+   ESTILOS DE LOS PIN ITEMS
+   ============================================ */
+
+#zsp-sidebar-panel .zsp-pin-item {
+    width: 100%;
+    min-height: 36px;
+    max-height: 36px;
+    padding: 0;
+    margin: 0;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    background: transparent;
+    border: none;
+}
+
+#zsp-sidebar-panel .zsp-pin-item:hover {
+    background: var(--zen-colors-secondary);
+}
+
+#zsp-sidebar-panel .zsp-pin-item[active="true"] {
+    background: var(--zen-colors-primary) !important;
+    box-shadow: 0 0 0 2px var(--zen-colors-primary);
+}
+
+#zsp-sidebar-panel .zsp-pin-item[split="true"] {
+    background: color-mix(in srgb, var(--zen-colors-primary) 50%, transparent);
+    border: 1px solid var(--zen-colors-primary);
+}
+
+#zsp-sidebar-panel .zsp-pin-item img {
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+}
+
+/* ============================================
+   INDICADORES
+   ============================================ */
+
+/* Indicador de carga */
+#zsp-sidebar-panel .zsp-pin-item[loading="true"]::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 2px;
+    background: var(--zen-colors-primary);
+    border-radius: 1px;
+    animation: zsp-pulse 1.5s infinite;
+}
+
+@keyframes zsp-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Indicador de sonido/mute */
+#zsp-sidebar-panel .zsp-pin-item[muted="true"] img {
+    opacity: 0.5;
+}
+
+/* ============================================
+   TOOLTIPS NATIVOS CSS
+   ============================================ */
+
+#zsp-sidebar-panel .zsp-pin-item[title]::before {
+    content: attr(title);
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--zen-colors-tertiary);
+    color: var(--zen-colors-text);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+    z-index: 1001;
+    border: 1px solid var(--zen-colors-border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+#zsp-sidebar-panel .zsp-pin-item[title]:hover::before {
+    opacity: 1;
+}
+
+/* Cuando el panel está a la derecha (default), tooltip a la izquierda del item */
+:root:not(:has(#navigator-toolbox[zen-right-side="true"])) #zsp-sidebar-panel .zsp-pin-item[title]::before {
+    left: auto;
+    right: calc(100% + 8px);
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+#zsp-sidebar-panel scrollbar {
+    width: 3px !important;
+}
+
+#zsp-sidebar-panel scrollbar thumb {
+    background: var(--zen-colors-border) !important;
+    border-radius: 3px;
+}
+
+/* ============================================
+   INTEGRACIÓN CON SPLIT SCREEN DE ZEN
+   ============================================ */
+
+/* Detectar cuando Zen está en modo split view */
+.zen-split-view #zsp-sidebar-panel,
+#browser.zen-split-view ~ #zsp-sidebar-panel {
+    background: var(--zen-colors-tertiary);
+}
+
+/* Cuando hay un tab en split view, resaltar su pin */
+#zsp-sidebar-panel .zsp-pin-item[data-split-view="true"] {
+    position: relative;
+}
+
+#zsp-sidebar-panel .zsp-pin-item[data-split-view="true"]::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 2px solid var(--zen-colors-primary);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+/* ============================================
+   BOTÓN DE SPLIT SCREEN EN EL PANEL
+   ============================================ */
+
+#zsp-sidebar-panel .zsp-split-btn {
+    width: 100%;
+    height: 32px;
+    margin-top: auto;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    background: var(--zen-colors-secondary);
+    border: 1px solid var(--zen-colors-border);
+    color: var(--zen-colors-text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    transition: all 0.15s ease;
+}
+
+#zsp-sidebar-panel .zsp-split-btn:hover {
+    background: var(--zen-colors-primary);
+    color: var(--zen-colors-text);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 800px) {
+    :root {
+        --zsp-sidebar-width: 40px;
+        --zsp-sidebar-hover-width: 40px;
+    }
+    
+    #zsp-sidebar-panel .zsp-pin-item {
+        min-height: 32px;
+        max-height: 32px;
+    }
+}
+
+/* ============================================
+   FULLSCREEN
+   ============================================ */
+
+#main-window[inFullscreen="true"] #zsp-sidebar-panel {
+    display: none !important;
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+
+@keyframes zsp-slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+#zsp-sidebar-panel .zsp-pin-item {
+    animation: zsp-slide-in 0.2s ease-out;
+}
+
+/* ============================================
+   MODO NO COMPACTO - SIEMPRE VISIBLE
+   ============================================ */
+
+/* Asegurar que en modo no-compacto siempre sea visible */
+@media not (-moz-bool-pref: "zen.view.compact") {
+    #zsp-sidebar-panel {
+        width: var(--zsp-sidebar-width) !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+    }
+}
+
+/* ============================================
+   AJUSTE DEL CONTENIDO PRINCIPAL
+   ============================================ */
+
+/* Cuando el panel está visible, ajustar el área de contenido */
+/* Esto evita que el panel tape el contenido */
+#browser:has(#zsp-sidebar-panel) #tabbrowser-tabbox {
+    margin-right: var(--zsp-sidebar-width);
+}
+
+:root:has(#navigator-toolbox[zen-right-side="true"]) #browser:has(#zsp-sidebar-panel) #tabbrowser-tabbox {
+    margin-right: 0;
+    margin-left: var(--zsp-sidebar-width);
+}
+
+/* En modo compacto, no ajustar margen ya que el panel está oculto por defecto */
+@media (-moz-bool-pref: "zen.view.compact") {
+    #browser:has(#zsp-sidebar-panel) #tabbrowser-tabbox {
+        margin-right: 0;
+    }
+    
+    :root:has(#navigator-toolbox[zen-right-side="true"]) #browser:has(#zsp-sidebar-panel) #tabbrowser-tabbox {
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,295 @@
+:root {
+  --zsp-bg: #1a1a2e;
+  --zsp-surface: #16213e;
+  --zsp-border: #0f3460;
+  --zsp-text: #e94560;
+  --zsp-text-secondary: #a0a0a0;
+  --zsp-hover: #2a2a4a;
+  --zsp-active: #e94560;
+  --zsp-radius: 8px;
+  --zsp-gap: 6px;
+  --zsp-padding: 8px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --zsp-bg: #f5f5f5;
+    --zsp-surface: #ffffff;
+    --zsp-border: #e0e0e0;
+    --zsp-text: #333333;
+    --zsp-text-secondary: #666666;
+    --zsp-hover: #eeeeee;
+    --zsp-active: #8B5CF6;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--zsp-bg);
+  color: var(--zsp-text);
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+#zsp-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: var(--zsp-padding);
+  gap: var(--zsp-gap);
+}
+
+/* Header */
+#zsp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--zsp-gap);
+  border-bottom: 1px solid var(--zsp-border);
+  flex-shrink: 0;
+}
+
+#zsp-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--zsp-text-secondary);
+}
+
+#zsp-add-current {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: var(--zsp-active);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+#zsp-add-current:hover {
+  transform: scale(1.1);
+  opacity: 0.9;
+}
+
+/* Pins List */
+#zsp-pins-list {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--zsp-gap);
+}
+
+#zsp-pins-list::-webkit-scrollbar {
+  width: 3px;
+}
+
+#zsp-pins-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#zsp-pins-list::-webkit-scrollbar-thumb {
+  background: var(--zsp-border);
+  border-radius: 3px;
+}
+
+/* Pin Item */
+.zsp-pin-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--zsp-radius);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+  position: relative;
+  background: var(--zsp-surface);
+  border: 1px solid transparent;
+}
+
+.zsp-pin-item:hover {
+  background: var(--zsp-hover);
+  transform: translateX(2px);
+}
+
+.zsp-pin-item.active {
+  border-color: var(--zsp-active);
+  background: color-mix(in srgb, var(--zsp-active) 15%, var(--zsp-surface));
+}
+
+.zsp-pin-item.split-view {
+  border-color: var(--zsp-active);
+  box-shadow: 0 0 0 1px var(--zsp-active);
+}
+
+.zsp-pin-item.dragging {
+  opacity: 0.5;
+}
+
+.zsp-pin-item.drag-over {
+  border-top: 2px solid var(--zsp-active);
+}
+
+.zsp-pin-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.zsp-pin-icon-placeholder {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  background: var(--zsp-active);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: white;
+  font-weight: bold;
+}
+
+.zsp-pin-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.zsp-pin-title {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--zsp-text);
+}
+
+.zsp-pin-url {
+  font-size: 10px;
+  color: var(--zsp-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Footer */
+#zsp-footer {
+  padding-top: var(--zsp-gap);
+  border-top: 1px solid var(--zsp-border);
+  flex-shrink: 0;
+}
+
+#zsp-split-btn {
+  width: 100%;
+  padding: 8px;
+  border-radius: var(--zsp-radius);
+  border: 1px solid var(--zsp-border);
+  background: var(--zsp-surface);
+  color: var(--zsp-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  transition: all 0.15s;
+}
+
+#zsp-split-btn:hover {
+  background: var(--zsp-hover);
+  border-color: var(--zsp-active);
+}
+
+#zsp-split-btn.active {
+  background: var(--zsp-active);
+  color: white;
+  border-color: var(--zsp-active);
+}
+
+/* Empty state */
+#zsp-pins-list:empty::before {
+  content: "No pins yet\ARight-click on any page and select 'Pin page'";
+  white-space: pre-wrap;
+  text-align: center;
+  padding: 20px 10px;
+  font-size: 12px;
+  color: var(--zsp-text-secondary);
+  line-height: 1.5;
+}
+
+/* Context Menu */
+#zsp-context-menu {
+  position: fixed;
+  background: var(--zsp-surface);
+  border: 1px solid var(--zsp-border);
+  border-radius: var(--zsp-radius);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 10000;
+  min-width: 160px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#zsp-context-menu.hidden {
+  display: none;
+}
+
+.zsp-context-item {
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.1s;
+}
+
+.zsp-context-item:hover {
+  background: var(--zsp-hover);
+}
+
+.zsp-context-separator {
+  height: 1px;
+  background: var(--zsp-border);
+  margin: 4px 0;
+}
+
+/* Animations */
+@keyframes zsp-fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.zsp-pin-item {
+  animation: zsp-fade-in 0.2s ease-out;
+}
+
+/* Loading state */
+.zsp-pin-item.loading .zsp-pin-icon {
+  animation: zsp-pulse 1.5s infinite;
+}
+
+@keyframes zsp-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}

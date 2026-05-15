@@ -1,0 +1,43 @@
+{
+  "manifest_version": 2,
+  "name": "Zen Split Pins",
+  "version": "1.0.0",
+  "description": "Pinned sites panel for Zen Browser - Edge-like pins on the opposite side of vertical tabs with split screen integration",
+  "author": "KiKaraage",
+  "homepage_url": "https://github.com/KiKaraage/ZenMods",
+  
+  "permissions": [
+    "tabs",
+    "storage",
+    "contextMenus",
+    "activeTab",
+    "<all_urls>"
+  ],
+
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+
+  "sidebar_action": {
+    "default_panel": "sidebar/sidebar.html",
+    "default_title": "Pins",
+    "default_icon": {
+      "16": "icons/icon.svg",
+      "32": "icons/icon.svg",
+      "48": "icons/icon.svg"
+    }
+  },
+
+  "icons": {
+    "16": "icons/icon.svg",
+    "32": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+
+  "web_accessible_resources": [
+    "sidebar/sidebar.html",
+    "sidebar/sidebar.css"
+  ]
+}
